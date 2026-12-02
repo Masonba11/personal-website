@@ -20,11 +20,13 @@ export type LandingVideo = {
 export const storyVideo: LandingVideo = {
   title: "My Story & Campaign Results",
   comingSoon: "Video Coming Soon",
+  youtubeId: "GL34o4OEKOA",
 };
 
 export const thankYouVideo: LandingVideo = {
   title: "How I Built and Grew My Own Service Businesses",
   comingSoon: "Video Coming Soon",
+  youtubeId: "GL34o4OEKOA",
 };
 
 export function videoIsReady(video: LandingVideo) {
