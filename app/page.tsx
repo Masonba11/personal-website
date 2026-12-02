@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { CtaLink } from "@/components/CtaLink";
 import { WinningAdsShowcase } from "@/components/WinningAds";
-import { FounderPortrait } from "@/components/FounderPortrait";
+import { VideoSlot } from "@/components/landing/VideoSlot";
 import { Shell } from "@/components/Shell";
 import { homepageMetrics } from "@/lib/case-studies";
 import { caseStudies } from "@/lib/case-studies";
 import { advantages, services } from "@/lib/services";
 import { pageMeta } from "@/lib/site";
+import { storyVideo } from "@/lib/videos";
 
 export const metadata = pageMeta({
   title: { absolute: "MBall Marketing | Ads and SEO for Home-Service Businesses" },
@@ -67,7 +68,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-paper">
-        <Shell className="grid items-stretch gap-10 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24">
+        <Shell className="grid items-center gap-10 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-gold-deep">Built from experience</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
@@ -87,7 +88,7 @@ export default function HomePage() {
               </CtaLink>
             </div>
           </div>
-          <FounderPortrait />
+          <VideoSlot video={storyVideo} variant="homepage" />
         </Shell>
       </section>
 
