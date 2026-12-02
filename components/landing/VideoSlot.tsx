@@ -95,26 +95,43 @@ export function VideoSlot({ video, variant }: { video: LandingVideo; variant: st
     }
   }
 
+  const wall =
+    video.poster ||
+    (video.youtubeId ? `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg` : undefined);
+
   if (!ready || !active) {
-    const shell = (
+    const shell = wall ? (
+      <div className="relative aspect-video w-full overflow-hidden bg-charcoal">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={wall}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="absolute inset-0 bg-ink/35" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-paper">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink/70 text-gold shadow-[0_0_0_1px_rgba(214,173,96,0.55)]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-current">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <p className="mt-4 font-serif text-xl md:text-2xl">{video.title}</p>
+          <p className="mt-2 text-xs uppercase tracking-[0.18em] text-gold">{ready ? "Play video" : video.comingSoon}</p>
+        </div>
+      </div>
+    ) : (
       <div className="relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden bg-charcoal px-6 text-center text-paper">
         <div className="pointer-events-none absolute inset-4 border border-gold/40" />
         <p className="font-script text-5xl text-gold">MBall</p>
-        {ready ? (
-          <span className="mt-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold text-gold" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-current">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-        ) : (
-          <span className="mt-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 text-gold/80" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-current">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-        )}
+        <span className="mt-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 text-gold/80" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-current">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
         <p className="mt-5 font-serif text-2xl">{video.title}</p>
-        <p className="mt-2 text-xs uppercase tracking-[0.18em] text-gold">{ready ? "Play video" : video.comingSoon}</p>
+        <p className="mt-2 text-xs uppercase tracking-[0.18em] text-gold">{video.comingSoon}</p>
       </div>
     );
 
